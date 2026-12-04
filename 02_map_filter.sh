@@ -43,12 +43,10 @@ for R1 in "$TRIM_DIR"/*_R1.trim.paired.fastq.gz; do
     samtools index "$SORTBAM"
     rm -f "$BAM"
 
-    # --- Filtering: MAPQ >= 30, drop secondary (256) + supplementary (2048) = -F 2304
-    Q30="$FILT_DIR/${prefix}.q30.bam"
+    # --- Filtering: drop secondary (256) + supplementary (2048) = -F 2304
     PRIMARY="$FILT_DIR/${prefix}.primary.bam"
     PRIMARY_SORTED="$FILT_DIR/${prefix}.primary.sorted.bam"
 
-    samtools view -@ "$CPUS" -b -q 30 "$SORTBAM" > "$Q30"
     samtools view -@ "$CPUS" -b -F 2304 "$Q30" > "$PRIMARY"
     samtools sort -@ "$CPUS" -m 3G -o "$PRIMARY_SORTED" "$PRIMARY"
     samtools index "$PRIMARY_SORTED"
