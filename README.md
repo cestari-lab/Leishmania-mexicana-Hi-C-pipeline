@@ -58,7 +58,7 @@ FINAL: normalized_KR_scaled_clean/<CONDITION>_norm_scaled_clean.cool
 ```
 
 ## Setup
-
+Zenodo: 10.5281/zenodo.24839410
 1. **Create your config:**
    ```bash
    cp config.example.sh config.sh
